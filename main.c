@@ -4,6 +4,7 @@
 #include <windows.h>
 #include "rs232.h"
 #include "serial.h"
+#include "shape_parser.h"
 
 #define bdrate 115200               /* 115200 baud */
 
