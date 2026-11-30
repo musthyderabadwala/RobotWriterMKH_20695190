@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include <stdlib.h>
+#include <stdint.h>
 #include <string.h>
 #include <math.h>
 #include "shape_parser.h"
@@ -8,7 +8,7 @@
 
 /*
 LoadShape Library
-Opens and parses Shape_Stroke_Data.txt into a dynamically allocated ShapeLibrary.
+Opens and parses Shapes_Stroke_Data.txt into a dynamically allocated ShapeLibrary.
 */
 
 int LoadShapeLibrary(const char *filename, ShapeLibrary *lib) /*Here we use "filename" instead of hardcoding "Shape_Stroke_Data.txt" 

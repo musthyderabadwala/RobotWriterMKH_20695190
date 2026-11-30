@@ -1,8 +1,8 @@
 
 // Milestone 1 parser unit tests 
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
+#include <stdint.h>
 #include "shape_parser.h"
 
 static int tests_run = 0;
