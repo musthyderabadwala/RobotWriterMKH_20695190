@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdint.h>
+#include <stdlib.h>
 #include "shape_parser.h"
 
 static int tests_run = 0;
@@ -33,7 +34,7 @@ static void test_actual_shape_library(void) {
     printf("\n[TEST 1] Normal load - actual Shapes_Stroke_Data.txt\n");
 
     ShapeLibrary lib = {0};
-    int result = LoadShapeLibrary("Shapes_Stroke_Data.txt", &lib);
+    int result = LoadShapeLibrary("../Shapes Data/Shapes_Stroke_Data.txt", &lib);
 
     CHECK(result == 1, "Actual shape file loads successfully");
 
