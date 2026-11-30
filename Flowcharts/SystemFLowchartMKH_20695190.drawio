@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram id="-wOFwupSrejzHIDO4yZi" name="System Program Flow">
-        <mxGraphModel dx="1365" dy="2838" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="1367" dy="1238" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -28,7 +28,7 @@
                 <mxCell id="Fv_ktNLoDRS2lh3gbcuQ-6" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Did Shapes_Stroke_Data.txt load?" vertex="1">
                     <mxGeometry height="130" width="140" x="320" y="725" as="geometry"/>
                 </mxCell>
-                <mxCell id="Fv_ktNLoDRS2lh3gbcuQ-11" edge="1" parent="1" style="edgeStyle=none;html=1;" target="Fv_ktNLoDRS2lh3gbcuQ-10" value="">
+                <mxCell id="Fv_ktNLoDRS2lh3gbcuQ-11" edge="1" parent="1" style="edgeStyle=none;html=1;" value="">
                     <mxGeometry relative="1" as="geometry">
                         <mxPoint x="410" y="830" as="sourcePoint"/>
                     </mxGeometry>
@@ -306,7 +306,7 @@
         </mxGraphModel>
     </diagram>
     <diagram id="S99mY5WCLfC5EoGToyuq" name="Parser and Dynamic Memory Algorithm">
-        <mxGraphModel dx="658" dy="1367" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="3618" dy="3276" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="B8QNnhHQXOVjo5Qz-R3q-0"/>
                 <mxCell id="B8QNnhHQXOVjo5Qz-R3q-1" parent="B8QNnhHQXOVjo5Qz-R3q-0"/>
