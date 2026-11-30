@@ -43,27 +43,24 @@ int main()
     sprintf (buffer, "S0\n");
     SendCommands(buffer);
 
-    // These are sample commands to draw out some information - these are the ones you will be generating.
-    sprintf (buffer, "G0 X-13.41849 Y0.000\n");
-    SendCommands(buffer);
-    sprintf (buffer, "S1000\n");
-    SendCommands(buffer);
-    sprintf (buffer, "G1 X-13.41849 Y-4.28041\n");
-    SendCommands(buffer);
-    sprintf (buffer, "G1 X-13.41849 Y0.0000\n");
-    SendCommands(buffer);
-    sprintf (buffer, "G1 X-13.41089 Y4.28041\n");
-    SendCommands(buffer);
-    sprintf (buffer, "S0\n");
-    SendCommands(buffer);
-    sprintf (buffer, "G0 X-7.17524 Y0\n");
-    SendCommands(buffer);
-    sprintf (buffer, "S1000\n");
-    SendCommands(buffer);
-    sprintf (buffer, "G0 X0 Y0\n");
-    SendCommands(buffer);
-    
+    // Milestone 1 - Load shape data fro mfile into dynamic memory
+    ShapeLibrary lib = {0};
+     if (!LoadShapeLibrary("Shapes_Stroke_Data.txt", &lib)) 
+     {
+        printf("ERROR: Failed to load shape library from Shapes_Stroke_data.txt\n");
+        return 1;
+     }
 
+     PrintShapeLibrary(&lib); //Debug helper function to print the loaded shape data to the console
+
+     //TODO Milestone 2: scaling and g-code generation
+
+     // TODO Milestone 3: grid drawing, player input, game loop, and win condition
+
+  //Freeing all dynamically allocated shape memory before exit 
+    FreeShapeLibrary(&lib);
+    printf ("Shape memory freed cleanly.\n");
+    
     // Before we exit the program we need to close the COM port
     CloseRS232Port();
     printf("Com port now closed\n");

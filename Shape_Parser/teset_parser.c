@@ -340,7 +340,7 @@ static void test_extra_data(void) {
 
 
 int main(void) {
-    printf("===== RobotWriter Parser Unit Tests =====\n");
+    printf("RobotWriter Parser Unit Tests: \n");
 
     test_actual_shape_library();
     test_normal_load();
@@ -353,7 +353,7 @@ int main(void) {
     test_invalid_coordinates();
     test_extra_data();
 
-    printf("\n===== RESULTS: %d / %d passed =====\n",
+    printf("\nRESULTS: %d / %d passed!\n",
            tests_passed, tests_run);
 
     return (tests_passed == tests_run) ? 0 : 1;
