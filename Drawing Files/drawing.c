@@ -1,7 +1,9 @@
+#include <stdio.h>
+#include <stddef.h>
 #include <math.h>
 #include "drawing.h"
 #include "../serial.h"
-#include <windows.h> // For Sleep function
+#include <windows.h>
 
 int TransformShapePoint(
     const StrokePoint *local_point, // Local points of the shapes for scaling purposes
@@ -40,7 +42,7 @@ int TransformShapePoint(
 
     robot_point->x = (grid_x - 1)*cell_size + 2.0 + (scale* local_point->x); // X coordinates for the robot arm, adjusted
 
-    robot_point->y = -(4-grid_x)*cell_size + 2.0 + (scale* local_point->y); // Y coordinates for the robot arm, adjusted
+    robot_point->y = -(4-grid_y)*cell_size + 2.0 + (scale* local_point->y); // Y coordinates for the robot arm, adjusted
 
     return 1;
 }
@@ -123,4 +125,134 @@ void SendGCode (const char*command)
     PrintBuffer(buffer);
     WaitForReply();
     Sleep(100); // Allow time for the robot to process the command
+}
+
+// Draws a selected shape inside a specified grid cell
+void DrawShapeAt(
+    const Shape *shape, // Shape to bbe drawn
+    int grid_x,         // X coordinate for grid position of the shape
+    int grid_y,         // Y coordinate for grid positioning of the shape
+    double grid_size
+)
+{
+    // Validate the shape and its data
+    if (shape == NULL ||
+        shape->points == NULL ||
+        shape->num_points <= 0)
+    {
+        printf("Error: Invalid shape supplied.\n");
+        return;
+    }
+
+    // Track whether the pen is currently lowered
+    int pen_down = 0;
+
+    RobotPoint robot_point;
+
+    // Process every point in the shape
+    for (int i = 0; i < shape->num_points; i++)
+    {
+        const StrokePoint *point = &shape->points[i];
+
+        // Validate and transform the local coordinates
+        if (point->pen != 0 && point->pen != 1)
+        {
+            printf("Error: Invalid pen state in shape data.\n");
+            SendGCode("S0\n");
+            return;
+        }
+
+        if (!TransformShapePoint(
+                point,
+                grid_y,
+                grid_x,
+                grid_size,
+                &robot_point))
+        {
+            printf("Error: Shape coordinate transformation failed.\n");
+            SendGCode("S0\n");
+            return;
+        }
+
+        char command[100];
+
+        // First point: always approach with pen raised
+        if (i == 0)
+        {
+            SendGCode("S0\n");
+            pen_down = 0;
+
+            snprintf(
+                command,
+                sizeof(command),
+                "G0 X%.3f Y%.3f\n",
+                robot_point.x,
+                robot_point.y
+            );
+
+            SendGCode(command);
+
+            // Lower the pen if the first point starts a stroke
+            if (point->pen == 1)
+            {
+                SendGCode("S1000\n");
+                pen_down = 1;
+            }
+
+            continue;
+        }
+
+        // Pen down: draw towards the next point
+        if (point->pen == 1)
+        {
+            if (!pen_down)
+            {
+                SendGCode("S1000\n");
+                pen_down = 1;
+            }
+
+            snprintf(
+                command,
+                sizeof(command),
+                "G1 X%.3f Y%.3f\n",
+                robot_point.x,
+                robot_point.y
+            );
+
+            SendGCode(command);
+        }
+
+        // Pen up: move without drawing
+        else
+        {
+            if (pen_down)
+            {
+                SendGCode("S0\n");
+                pen_down = 0;
+            }
+
+            snprintf(
+                command,
+                sizeof(command),
+                "G0 X%.3f Y%.3f\n",
+                robot_point.x,
+                robot_point.y
+            );
+
+            SendGCode(command);
+        }
+    }
+
+    // Always finish with the pen raised
+    if (pen_down)
+    {
+        SendGCode("S0\n");
+    }
+
+    printf(
+        "Shape %s drawn in cell (%d, %d).\n",
+        shape->name,
+        grid_x,
+        grid_y
+    );
 }

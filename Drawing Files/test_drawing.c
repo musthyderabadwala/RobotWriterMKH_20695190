@@ -48,7 +48,35 @@ int main(void)
         failed++;
     }
 
-    // Test 3: Invalid grid coordinate 
+    // Test 3: Bottom-right cell
+if (TransformShapePoint(&point, 3, 1, 90.0, &result) &&
+    fabs(result.x - 62.0) < 0.000001 &&
+    fabs(result.y - (-88.0)) < 0.000001)
+{
+    printf("PASS: Bottom-right cell origin\n");
+    passed++;
+}
+else
+{
+    printf("FAIL: Bottom-right cell origin\n");
+    failed++;
+}
+
+// Test 4: Top-left cell
+if (TransformShapePoint(&point, 1, 3, 90.0, &result) &&
+    fabs(result.x - 2.0) < 0.000001 &&
+    fabs(result.y - (-28.0)) < 0.000001)
+{
+    printf("PASS: Top-left cell origin\n");
+    passed++;
+}
+else
+{
+    printf("FAIL: Top-left cell origin\n");
+    failed++;
+}
+
+    // Test 5: Invalid grid coordinate 
     if (!TransformShapePoint(&point, 4, 1, 90.0, &result))
     {
         printf("PASS: Invalid grid coordinate rejected\n");
@@ -60,7 +88,7 @@ int main(void)
         failed++;
     }
 
-    // Test 4: Invalid grid size 
+    // Test 6: Invalid grid size 
     if (!TransformShapePoint(&point, 1, 1, 20.0, &result))
     {
         printf("PASS: Invalid grid size rejected\n");

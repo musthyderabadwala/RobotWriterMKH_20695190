@@ -1,14 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <conio.h>
+//#include <conio.h>
 #include <windows.h>
-#include "rs232.h"
+//#include "rs232.h"
 #include "serial.h"
-#include "shape_parser.h"
+#include "Shape Parser Files/shape_parser.h"
 
 #define bdrate 115200               /* 115200 baud */
 
-void SendCommands (char *buffer );
 
 int main()
 {
