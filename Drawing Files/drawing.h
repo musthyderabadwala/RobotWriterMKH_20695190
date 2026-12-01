@@ -16,6 +16,22 @@ int TransformShapePoint(
     double grid_size,               // Size of the grid defined
     RobotPoint *robot_point
 );
+// G-code communication
+void SendGCode (const char*command);
+
+
+// Drawing the Grid
+int DrawGrid (double grid_size);
+
+// location of the shape in the grid and the size of the grid
+void DrawShapeAt(
+    const Shape *shape, // The shape to be drawn
+    int grid_x,         // X coordinate for grid position of the shape
+    int grid_y,         // Y coordinate for grid positioning of the shape
+    double grid_size    // Size of the grid defined
+);
+
+
 
 
 #endif
