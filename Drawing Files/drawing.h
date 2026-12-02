@@ -34,8 +34,8 @@ void DrawShapeAt(
 
 // This function draws a line through the winning cells on the grid.
 int DrawingWinningLine(
-    int grid_x1, int grid_y1, // Starting cell coordinates of the winning line
-    int grid_x2, int grid_y2, // Ending cell coordinates of the winning line
+    int row1, int col1, // Starting cell coordinates of the winning line
+    int row2, int col2, // Ending cell coordinates of the winning line
     double grid_size
 );
 

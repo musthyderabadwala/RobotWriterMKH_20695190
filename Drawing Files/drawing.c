@@ -256,3 +256,49 @@ void DrawShapeAt(
         grid_y
     );
 }
+
+int DrawingWinningLine(int row1, int col1,
+                       int row2, int col2,
+                       double grid_size)
+{
+    // Validating the grid size
+    if (!isfinite(grid_size) || grid_size < 30.0 || grid_size > 100.0)
+        return 0;
+
+    // Validating the coordinates
+    if (row1 < 1 || row1 > 3 || col1 < 1 || col1 > 3 ||
+        row2 < 1 || row2 > 3 || col2 < 1 || col2 > 3)
+        return 0;
+
+    double cell_size = grid_size / 3.0;
+
+    // Calculate centre coordinates
+    double start_x = (col1 - 0.5) * cell_size;
+    double start_y = -(3.5 - row1) * cell_size;
+
+    double end_x = (col2 - 0.5) * cell_size;
+    double end_y = -(3.5 - row2) * cell_size;
+
+    char command[100];
+
+    // Ensuring pen is raised before repositioning
+    SendGCode("S0\n");
+
+    // Moving to starting point
+    snprintf(command, sizeof(command),
+             "G0 X%.3f Y%.3f\n", start_x, start_y);
+    SendGCode(command);
+
+    // Lowering pen
+    SendGCode("S1000\n");
+
+    // Drawing winning line
+    snprintf(command, sizeof(command),
+             "G1 X%.3f Y%.3f\n", end_x, end_y);
+    SendGCode(command);
+
+    // Raising pen after drawing
+    SendGCode("S0\n");
+
+    return 1;
+}

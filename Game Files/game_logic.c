@@ -180,3 +180,68 @@ int IsBoardFull(const GameBoard *board)
 
     return 1; // The board is full, i.e. there are no empty cells left.
 }
+
+int GetWinningLine(const GameBoard *board, // Integrates the winning line drawing function with the game logic to get the coordinates of the winning line.
+                   int *row1, int *col1, 
+                   int *row2, int *col2)
+{
+    if (board == NULL || row1 == NULL || col1 == NULL || // Quick sanity check to ensure the board and pointers are not NULL
+        row2 == NULL || col2 == NULL)
+        return 0;
+
+    // Checking horizontal rows
+    for (int row = 0; row < 3; row++)
+    {
+        if (board->cells[row][0] != 0 &&
+            board->cells[row][0] == board->cells[row][1] &&
+            board->cells[row][1] == board->cells[row][2])
+        {
+            *row1 = row + 1;
+            *col1 = 1;
+            *row2 = row + 1;
+            *col2 = 3;
+            return 1;
+        }
+    }
+
+    // Checking vertical columns
+    for (int col = 0; col < 3; col++)
+    {
+        if (board->cells[0][col] != 0 &&
+            board->cells[0][col] == board->cells[1][col] &&
+            board->cells[1][col] == board->cells[2][col])
+        {
+            *row1 = 3;
+            *col1 = col + 1;
+            *row2 = 1;
+            *col2 = col + 1;
+            return 1;
+        }
+    }
+
+    // Checking diagonal 1: top-left to bottom-right
+    if (board->cells[0][0] != 0 &&
+        board->cells[0][0] == board->cells[1][1] &&
+        board->cells[1][1] == board->cells[2][2])
+    {
+        *row1 = 3;
+        *col1 = 1;
+        *row2 = 1;
+        *col2 = 3;
+        return 1;
+    }
+
+    // Checking diagonal 2: bottom-left to top-right
+    if (board->cells[2][0] != 0 &&
+        board->cells[2][0] == board->cells[1][1] &&
+        board->cells[1][1] == board->cells[0][2])
+    {
+        *row1 = 1;
+        *col1 = 1;
+        *row2 = 3;
+        *col2 = 3;
+        return 1;
+    }
+
+    return 0;
+}

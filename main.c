@@ -86,13 +86,13 @@ int main()
 
     // Milestone 1 - Load shape data fro mfile into dynamic memory
     ShapeLibrary lib = {0};
-     if (!LoadShapeLibrary("Shapes_Stroke_Data.txt", &lib)) 
+     if (!LoadShapeLibrary("Shapes Data/Shapes_Stroke_Data.txt", &lib)) 
      {
         printf("ERROR: Failed to load shape library from Shapes_Stroke_data.txt\n");
         return 1;
      }
 
-    // I am implplementing stages to the program to help keep track of the progress and make it easier to debug and test
+    // I am implementing stages to the program to help keep track of the progress and make it easier to debug and test
    
     // STAGE 1: Player shape selection
     if (lib.num_shapes < 2)
@@ -172,6 +172,94 @@ int main()
 
     printf("Game grid drawn successfully!\n");
 
+    // STAGE 4: Initialising the game
+    GameBoard board;
+    InitialiseBoard(&board);
+
+    int current_player = 1; // Ensuring that Player 1 starts the game
+    int winner = 0;
+    int row, column;
+
+    printf("\nThe game is ready! Let the match begin!\n");
+
+    // STAGE 5: Main game loop
+
+    while (winner == 0 && !IsBoardFull(&board))
+{
+    DisplayGrid(&board);
+
+    printf("\nPlayer %d's turn.\n", current_player);
+
+    // Getting a valid move
+    while (1)
+    {
+        printf("Enter row and column for your move (1-3): ");
+
+        if (scanf("%d %d", &row, &column) != 2)
+        {
+            printf("Invalid input. Please enter two numbers.\n");
+
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF);
+
+            continue;
+        }
+
+        if (MakeMove(&board, row, column, current_player)) // Adding the move to the board if valid
+        {
+            break;
+        }
+        {
+            break;
+        }
+    }
+
+    // Drawing the selected player's shape, simple ifelse integration to draw the shapes of the players.
+    if (current_player == 1)
+    {
+        DrawShapeAt(player1_shape, row, column, grid_size);
+    }
+    else
+    {
+        DrawShapeAt(player2_shape, row, column, grid_size);
+    }
+
+    // Checking whether the move wins the game
+    winner = CheckWinner(&board);
+
+    if (winner != 0) // A player has won the game.
+    {
+        DisplayGrid(&board);
+        printf("\nPlayer %d wins!\n", winner);
+
+         int row1, col1, row2, col2;
+
+            if (GetWinningLine(&board, &row1, &col1, &row2, &col2))
+            {
+                 printf("Drawing the winning line...\n");
+
+                if (!DrawingWinningLine(row1, col1, row2, col2, grid_size))
+                {
+                     printf("Warning: Unable to draw the winning line.\n");
+                }
+            }   
+        break;
+    }
+
+    // Switching players
+    current_player = (current_player == 1) ? 2 : 1;
+}
+
+// Stage 6: Game conclusion and cleanup
+
+if (winner == 0 && IsBoardFull(&board))
+{
+    DisplayGrid(&board);
+    printf("\nThe game is a draw!\n");
+}
+
+SendGCode("S0\n"); // Ensuring the pen is raised before exiting
+SendGCode("G0 X0 Y0\n"); // Moving the robot back to the origin before exiting
 
   //Freeing all dynamically allocated shape memory before exit 
     FreeShapeLibrary(&lib);

@@ -20,4 +20,8 @@ int MakeMove(GameBoard *board, int grid_x, int grid_y, int player); // Places a 
 int CheckWinner(const GameBoard *board);
 int IsBoardFull(const GameBoard *board);
 
+int GetWinningLine(const GameBoard *board, // Integrates the winning line drawing function with the game logic to get the coordinates of the winning line.
+                   int *row1, int *col1, 
+                   int *row2, int *col2);
+
 #endif
