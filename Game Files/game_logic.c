@@ -39,7 +39,7 @@ void DisplayGrid(const GameBoard *board)
 
         for (int col = 0; col < BOARD_SIZE; col++)
         {
-            int value = board->cells[row][col];
+            int value = board->cells[col][row];
 
             if (value == 1)
                 printf("  P1   |");   /* Player 1 marker */

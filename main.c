@@ -205,24 +205,26 @@ int main()
             continue;
         }
 
-        if (MakeMove(&board, row, column, current_player)) // Adding the move to the board if valid
+        // Only exit when the move is successfully accepted
+        if (MakeMove(&board, row, column, current_player))
         {
             break;
         }
-        {
-            break;
-        }
+
+            printf("Please choose another cell.\n");
     }
 
-    // Drawing the selected player's shape, simple ifelse integration to draw the shapes of the players.
+    // Only draw AFTER a successful move
     if (current_player == 1)
     {
         DrawShapeAt(player1_shape, row, column, grid_size);
     }
+
     else
     {
         DrawShapeAt(player2_shape, row, column, grid_size);
     }
+  
 
     // Checking whether the move wins the game
     winner = CheckWinner(&board);

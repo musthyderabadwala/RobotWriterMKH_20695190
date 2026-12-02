@@ -279,6 +279,29 @@ int DrawingWinningLine(int row1, int col1,
     double end_x = (col2 - 0.5) * cell_size;
     double end_y = -(3.5 - row2) * cell_size;
 
+ // Calculating  the direction of the winning line
+    double dx = end_x - start_x;
+    double dy = end_y - start_y;
+
+    double length = sqrt(dx * dx + dy * dy);
+
+    if (length == 0.0)
+        return 0;
+
+    double unit_x = dx / length;
+    double unit_y = dy / length;
+
+    // Calculating the distance required to reach the grid boundaries
+    double max_component = fmax(fabs(unit_x), fabs(unit_y));
+    double extension = (cell_size / 2.0) / max_component;
+
+    // Extending both endpoints to the outer grid boundaries
+    start_x -= unit_x * extension;
+    start_y -= unit_y * extension;
+
+    end_x += unit_x * extension;
+    end_y += unit_y * extension;
+
     char command[100];
 
     // Ensuring pen is raised before repositioning
