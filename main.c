@@ -1,12 +1,54 @@
 #include <stdio.h>
 #include <stdlib.h>
-//#include <conio.h>
+#include <conio.h>
 #include <windows.h>
-//#include "rs232.h"
+#include <math.h>
+
+#include "rs232.h"
 #include "serial.h"
 #include "Shape Parser Files/shape_parser.h"
+#include "Drawing Files/drawing.h"
+#include "Game Files/game_logic.h"
 
 #define bdrate 115200               /* 115200 baud */
+
+void SendGCode (const char *command);
+
+int SelectPlayerShape(const ShapeLibrary *lib, int player) // Selection of shapes per player.
+{
+    if (lib == NULL || lib->num_shapes < 2)
+        return -1;                          // Invalid Selection if library is NULL or has less than 2 shapes
+
+    int selection;
+while (1)
+    { 
+    printf("\nPlayer %d - Please select your shape:\n", player);
+
+    for (int i = 0; i < lib->num_shapes; i++)
+    {
+        printf("%d. %s\n", i + 1, lib->shapes[i].name);
+    }
+
+    printf("Enter your selection: ");
+
+    if (scanf("%d", &selection) != 1)       // Checking whether the input is a valid integer
+    {
+        printf("Invalid input. Please enter a number.\n");      // Givinng the player a chance to re-enter the selection.
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF); // Clear the
+        
+        continue; // Prompt the user again
+    }
+
+    if (selection < 1 || selection > lib->num_shapes)
+    {
+        printf("Please select a number from 1 to %d\n", lib->num_shapes); // Checkingwhether the selected number is within the available range of shapes.
+        continue;
+    }
+
+    return selection - 1;
+}
+}
 
 
 int main()
@@ -36,11 +78,11 @@ int main()
 
     //These commands get the robot into 'ready to draw mode' and need to be sent before any writing commands
     sprintf (buffer, "G1 X0 Y0 F1000\n");
-    SendCommands(buffer);
+    SendGCode(buffer);
     sprintf (buffer, "M3\n");
-    SendCommands(buffer);
+    SendGCode(buffer);
     sprintf (buffer, "S0\n");
-    SendCommands(buffer);
+    SendGCode(buffer);
 
     // Milestone 1 - Load shape data fro mfile into dynamic memory
     ShapeLibrary lib = {0};
@@ -50,11 +92,86 @@ int main()
         return 1;
      }
 
-     PrintShapeLibrary(&lib); //Debug helper function to print the loaded shape data to the console
+    // I am implplementing stages to the program to help keep track of the progress and make it easier to debug and test
+   
+    // STAGE 1: Player shape selection
+    if (lib.num_shapes < 2)
+    {
+        printf("Error: At least two different shapes are required.\n");
+        FreeShapeLibrary(&lib);
+        CloseRS232Port();
+        return 1;
+    }
 
-     //TODO Milestone 2: scaling and g-code generation
+    int player1_index = SelectPlayerShape(&lib, 1);
+    int player2_index;
 
-     // TODO Milestone 3: grid drawing, player input, game loop, and win condition
+    // Ensuring that Player 2 selects a different shape.
+    do
+    {
+        player2_index = SelectPlayerShape(&lib, 2);
+
+        if (player2_index == player1_index)
+        {
+            printf("Player 2 must select a different shape from Player 1.\n");
+        }
+
+    } while (player2_index == player1_index);
+
+    // Storing the pointers to the selected shapes.
+    const Shape *player1_shape = &lib.shapes[player1_index]; //Storing the pointer to the selected shape
+    const Shape *player2_shape = &lib.shapes[player2_index];
+
+    printf("\nPlayer 1 selected: %s\n", player1_shape->name);
+    printf("Player 2 selected: %s\n", player2_shape->name);
+
+
+    // STAGE 2: Grid size selection
+
+    double grid_size;
+
+    while (1)
+    { // Here the code folllows a similar structure to the shape selection. Implemented chances for re-entry of the drig_size.
+        printf("\nEnter grid size in mm (30-100): "); 
+
+        if (scanf("%lf", &grid_size) != 1)
+        {
+            printf("Invalid input. Please enter a number.\n");
+
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF);
+
+            continue;
+        }
+
+        if ( grid_size < 30.0 || 
+            grid_size > 100.0)
+        {
+            printf("Grid size must be between 30 and 100 mm.\n");
+            continue;
+        }
+
+        break;
+    }
+
+    printf("\nGrid size selected: %.3f mm\n", grid_size);
+
+
+    // STAGE 3: Drawing the game grid
+
+    printf("\nDrawing the Tic-Tac-Toe grid...\n");
+
+    if (!DrawGrid(grid_size))
+    {
+        printf("Error: Unable to draw the grid.\n");
+        SendGCode("S0\n");                          // Making sure the pen is raised before exiting
+        FreeShapeLibrary(&lib);
+        CloseRS232Port();
+        return 1;
+    }
+
+    printf("Game grid drawn successfully!\n");
+
 
   //Freeing all dynamically allocated shape memory before exit 
     FreeShapeLibrary(&lib);
@@ -69,11 +186,11 @@ int main()
 
 // Send the data to the robot - note in 'PC' mode you need to hit space twice
 // as the dummy 'WaitForReply' has a getch() within the function.
-void SendCommands (char *buffer )
+/*void SendGCode (const char *command)
 {
-    // printf ("Buffer to send: %s", buffer); // For diagnostic purposes only, normally comment out
-    PrintBuffer (&buffer[0]);
+    // printf ("Command to send: %s", command); // For diagnostic purposes only, normally comment out
+    PrintBuffer (command);
     WaitForReply();
     Sleep(100); // Can omit this when using the writing robot but has minimal effect
     // getch(); // Omit this once basic testing with emulator has taken place
-}
+}*/
