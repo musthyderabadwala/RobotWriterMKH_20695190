@@ -1,0 +1,64 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build RobotWriter",
+            "type": "shell",
+            "command": "gcc",
+            "args": [
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-g3",
+                "-O0",
+                "-I",
+                "Shape Parser Files",
+                "-I",
+                "Drawing Files",
+                "main.c",
+                "Shape Parser Files/shape_parser.c",
+                "Drawing Files/drawing.c",
+                "Game Files/game_logic.c",
+                "serial.c",
+                "rs232.c",
+                "-lm",
+                "-o",
+                "build/RobotWriter.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": ["$gcc"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Build Drawing Tests",
+            "type": "shell",
+            "command": "gcc",
+            "args": [
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-g3",
+                "-O0",
+                "-I",
+                "Shape Parser Files",
+                "-I",
+                "Drawing Files",
+                "Drawing Files/test_drawing.c",
+                "Drawing Files/drawing.c",
+                "Shape Parser Files/shape_parser.c",
+                "-lm",
+                "-o",
+                "build/test_drawing.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": ["$gcc"]
+        }
+    ]
+}
