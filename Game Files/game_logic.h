@@ -7,7 +7,7 @@
 
 typedef struct
 {
-    int cells[BOARD_SIZE][BOARD_SIZE]; // Creating the board as a 2D arrahy of 3x3.
+    int cells[BOARD_SIZE][BOARD_SIZE]; // Creating the board as a 2D array of 3x3.
 } GameBoard;
 
 

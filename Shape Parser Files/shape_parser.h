@@ -9,5 +9,5 @@ typedef struct {int num_shapes; Shape *shapes;} ShapeLibrary;
 
 int LoadShapeLibrary(const char *filename, ShapeLibrary *lib);
 void FreeShapeLibrary(ShapeLibrary *lib);
-void PrintShapeLibrary(const ShapeLibrary *lib); //Debug helper fuction 
+// void PrintShapeLibrary(const ShapeLibrary *lib); //Debug helper fuction 
 #endif

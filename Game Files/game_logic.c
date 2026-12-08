@@ -39,14 +39,15 @@ void DisplayGrid(const GameBoard *board)
 
         for (int col = 0; col < BOARD_SIZE; col++)
         {
-            int value = board->cells[col][row];
+            // Reading board using the same row column convention as MakeMove()
+            int value = board->cells[row][col];
 
             if (value == 1)
                 printf("  P1   |");   /* Player 1 marker */
             else if (value == 2)
                 printf("  P2   |");   /* Player 2 marker */
             else
-                printf(" (%d,%d) |", col + 1, row + 1); /* empty: show coords */
+                printf(" (%d,%d) |",row + 1, col + 1); /* empty: show coords */
         }
 
         printf("\n");
@@ -225,9 +226,9 @@ int GetWinningLine(const GameBoard *board, // Integrates the winning line drawin
         board->cells[1][1] == board->cells[2][2])
     {
         *row1 = 3;
-        *col1 = 1;
+        *col1 = 3;
         *row2 = 1;
-        *col2 = 3;
+        *col2 = 1;
         return 1;
     }
 
@@ -237,9 +238,9 @@ int GetWinningLine(const GameBoard *board, // Integrates the winning line drawin
         board->cells[1][1] == board->cells[0][2])
     {
         *row1 = 1;
-        *col1 = 1;
-        *row2 = 3;
-        *col2 = 3;
+        *col1 = 3;
+        *row2 = 1;
+        *col2 = 1;
         return 1;
     }
 
