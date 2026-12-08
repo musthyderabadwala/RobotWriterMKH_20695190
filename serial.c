@@ -5,7 +5,7 @@
 #include "serial.h"
 #include "rs232.h"
 
-// #define Serial_Mode
+ #define Serial_Mode
 
 #ifdef Serial_Mode   // Code for running with robot
 
