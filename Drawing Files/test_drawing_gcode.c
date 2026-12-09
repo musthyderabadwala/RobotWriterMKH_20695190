@@ -10,9 +10,11 @@
 
 static int commands_sent = 0;
 static int failures = 0;
+/*This testing file focuses on the G-Code generation, especially the drawing of all the cases for the winning line
+All simulation outputs for these have been captioned in the system manual, and the output of the terminal has been pasted
+in "test_drawing_gcode_output.txt"
+*/
 
-/* Mock serial communication: print commands instead of sending them
-   to the physical Robot Writer. */
 
 int PrintBuffer(char *buffer)
 {
@@ -26,7 +28,7 @@ int WaitForReply(void)
     return 0;
 }
 
-/* Find a shape in the dynamically loaded shape library. */
+// Find a shape in the dynamically loaded shape library. 
 
 const Shape *FindShape(const ShapeLibrary *lib, const char *name)
 {
@@ -77,7 +79,7 @@ int DrawBoardSymbols(const GameBoard *board,
     return commands_sent > commands_before;
 }
 
-/* Generate a complete winning-board simulation. */
+// Generate a complete winning-board simulation. 
 
 void TestWinningBoard(const char *test_name,
                       GameBoard *board,
@@ -88,17 +90,17 @@ void TestWinningBoard(const char *test_name,
     int row1, col1, row2, col2;
     int commands_before;
 
-    printf("\n");
-    printf("==================================================\n");
-    printf("%s\n", test_name);
-    printf("==================================================\n");
+
+    
+    printf("\n%s\n\n", test_name);
+    
 
     DisplayGrid(board);
 
     commands_sent = 0;
     commands_before = commands_sent;
 
-    /* Step 1: Draw the 30 mm game grid. */
+    // Step 1: Draw the 30 mm game grid. 
 
     printf("\n--- Drawing 30 mm game grid ---\n");
 
@@ -109,13 +111,13 @@ void TestWinningBoard(const char *test_name,
         return;
     }
 
-    /* Step 2: Draw the actual parsed player symbols. */
+    // Step 2: Draw the actual parsed player symbols. 
 
     printf("\n--- Drawing player symbols ---\n");
 
     DrawBoardSymbols(board, square, triangle);
 
-    /* Step 3: Identify the winner. */
+    // Step 3: Identify the winner. 
 
     winner = CheckWinner(board);
 
@@ -128,7 +130,7 @@ void TestWinningBoard(const char *test_name,
 
     printf("\nPlayer %d wins!\n", winner);
 
-    /* Step 4: Retrieve the winning-line coordinates. */
+    // Step 4: Retrieve the winning-line coordinates. 
 
     if (!GetWinningLine(board, &row1, &col1, &row2, &col2))
     {
@@ -140,7 +142,7 @@ void TestWinningBoard(const char *test_name,
     printf("Winning line: (%d,%d) to (%d,%d)\n",
            row1, col1, row2, col2);
 
-    /* Step 5: Draw the winning line over the completed board. */
+    // Step 5: Draw the winning line over the completed board. 
 
     printf("\n--- Drawing winning line ---\n");
 
@@ -163,7 +165,7 @@ void TestWinningBoard(const char *test_name,
     }
 }
 
-/* Main test sequence. */
+// Main test sequence. 
 
 int main(void)
 {
@@ -174,7 +176,7 @@ int main(void)
 
     printf("ROBOT WRITER - COMPLETE WINNING BOARD G-CODE TESTS\n");
 
-    /* Load the actual shape data file. */
+    // Load the actual shape data file. 
 
     printf("\nLoading shape library...\n");
 
@@ -198,7 +200,7 @@ int main(void)
 
     printf("SQUARE and INVERTED_TRIANGLE found successfully.\n");
 
-    /* TEST 1: Horizontal win. */
+    // TEST 1: Horizontal win.
 
     InitialiseBoard(&board);
 
@@ -209,7 +211,7 @@ int main(void)
     TestWinningBoard("TEST 1 - HORIZONTAL WIN",
                      &board, square, triangle);
 
-    /* TEST 2: Vertical win. */
+    // TEST 2: Vertical win. 
 
     InitialiseBoard(&board);
 
@@ -220,7 +222,7 @@ int main(void)
     TestWinningBoard("TEST 2 - VERTICAL WIN",
                      &board, square, triangle);
 
-    /* TEST 3: First diagonal win. */
+    // TEST 3: First diagonal win.
 
     InitialiseBoard(&board);
 
@@ -231,8 +233,7 @@ int main(void)
     TestWinningBoard("TEST 3 - FIRST DIAGONAL WIN",
                      &board, square, triangle);
 
-    /* TEST 4: Second diagonal win. */
-
+    // TEST 4: Second diagonal win.
     InitialiseBoard(&board);
 
     board.cells[2][0] = 2;
@@ -242,7 +243,7 @@ int main(void)
     TestWinningBoard("TEST 4 - SECOND DIAGONAL WIN",
                      &board, square, triangle);
 
-    /* Release dynamically allocated shape-library memory. */
+    // Release dynamically allocated shape-library memory. 
 
     FreeShapeLibrary(&lib);
 

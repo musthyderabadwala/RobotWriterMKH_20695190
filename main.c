@@ -274,13 +274,3 @@ SendGCode("G0 X0 Y0\n"); // Moving the robot back to the origin before exiting
     return (0);
 }
 
-// Send the data to the robot - note in 'PC' mode you need to hit space twice
-// as the dummy 'WaitForReply' has a getch() within the function.
-/*void SendGCode (const char *command)
-{
-    // printf ("Command to send: %s", command); // For diagnostic purposes only, normally comment out
-    PrintBuffer (command);
-    WaitForReply();
-    Sleep(100); // Can omit this when using the writing robot but has minimal effect
-    // getch(); // Omit this once basic testing with emulator has taken place
-}*/
