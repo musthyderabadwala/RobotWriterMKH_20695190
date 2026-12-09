@@ -220,7 +220,7 @@ int GetWinningLine(const GameBoard *board, // Integrates the winning line drawin
         }
     }
 
-    // Checking diagonal 1: top-left to bottom-right
+    // Checking diagonal 1:  bottom-left to top-right
     if (board->cells[0][0] != 0 &&
         board->cells[0][0] == board->cells[1][1] &&
         board->cells[1][1] == board->cells[2][2])
@@ -232,15 +232,15 @@ int GetWinningLine(const GameBoard *board, // Integrates the winning line drawin
         return 1;
     }
 
-    // Checking diagonal 2: bottom-left to top-right
+    // Checking diagonal 2: top-left to bottom-right
     if (board->cells[2][0] != 0 &&
         board->cells[2][0] == board->cells[1][1] &&
         board->cells[1][1] == board->cells[0][2])
     {
-        *row1 = 1;
-        *col1 = 3;
+        *row1 = 3;
+        *col1 = 1;
         *row2 = 1;
-        *col2 = 1;
+        *col2 = 3;
         return 1;
     }
 

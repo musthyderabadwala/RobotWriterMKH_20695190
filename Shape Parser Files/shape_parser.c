@@ -103,7 +103,6 @@ fail:
     FreeShapeLibrary(lib);
     return 0;
 }
-
 /* 
 FreeShapeLibrary
 Releases all dynamically allocated memory in the library.
