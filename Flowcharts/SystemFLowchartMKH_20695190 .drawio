@@ -992,7 +992,7 @@
         </mxGraphModel>
     </diagram>
     <diagram id="umNBUTcZV0r58iTjr4eN" name="Shape Library Data Structure and Pointer Realtionships">
-        <mxGraphModel dx="1454" dy="1719" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="1039" dy="812" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="xlKP36_2q2igqh6jWYpI-0"/>
                 <mxCell id="xlKP36_2q2igqh6jWYpI-1" parent="xlKP36_2q2igqh6jWYpI-0"/>
@@ -1110,7 +1110,7 @@
         </mxGraphModel>
     </diagram>
     <diagram id="Vs4jVagBMVfR0hUwB6J8" name="ChechWinner() functionality">
-        <mxGraphModel dx="1551" dy="1833" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="1838" dy="1436" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="d-OjgF-vBDd24DfWqt2c-0"/>
                 <mxCell id="d-OjgF-vBDd24DfWqt2c-1" parent="d-OjgF-vBDd24DfWqt2c-0"/>
